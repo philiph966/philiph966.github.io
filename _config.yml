@@ -1,5 +1,5 @@
 # Champaign Engineering & Sales, LLC -- dev site (Minimal Mistakes remote theme)
-# Served at https://pspowell.github.io/champaignengineering/
+# Served at https://philiph966.github.io/
 # NOTE: _config.yml is not reloaded by `jekyll serve`; restart the server after edits.
 
 # Site settings
@@ -10,9 +10,9 @@ description: >-
   Engineering analysis, failure analysis and support for aircraft wheels,
   brakes and aerospace components.
 locale: en-US
-url: "https://pspowell.github.io"
-baseurl: "/champaignengineering"
-repository: "pspowell/champaignengineering"
+url: "https://philiph966.github.io"
+baseurl: ""
+repository: "philiph966/philiph966.github.io"
 minimal_mistakes_skin: air
 search: false
 timezone: America/New_York

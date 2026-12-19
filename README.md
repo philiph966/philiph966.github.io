@@ -4,7 +4,7 @@ Dev site for Champaign Engineering & Sales, LLC, built with the
 [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes) remote theme
 (from `mmistakes/mm-github-pages-starter`).
 
-Live dev URL: https://pspowell.github.io/champaignengineering/
+Live dev URL: https://philiph966.github.io/
 
 - Pages: `index.md` (Home, splash layout), `_pages/services.md`, `_pages/about.md`, `_pages/contact.md`
 - Top nav: `_data/navigation.yml`
