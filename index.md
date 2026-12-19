@@ -13,7 +13,7 @@ intro:
   - excerpt: "Available for limited-duration engineering analysis projects. The need may be loosely defined, but the result is specific: we evaluate the need, estimate scope and complexity, and plan the work."
 feature_row:
   - title: "Failure Analysis"
-    excerpt: "Failure analysis of aircraft wheels, brakes and brake systems, with failure analysis and corrective action reports."
+    excerpt: "Failure or problem analysis of static and dynamic systems, with failure analysis and corrective action reports."
     url: "/services/"
     btn_label: "Services"
     btn_class: "btn--primary"
