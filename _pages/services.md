@@ -9,7 +9,7 @@ Champaign Engineering & Sales is available for limited-duration engineering anal
 
 ## Areas of expertise
 
-- Failure analysis of aircraft wheels, brakes and brake systems
+- Failure analysis of aircraft static and dynamic systems
 - Evaluation of aerospace components -- military, commercial, general aviation and vintage aircraft
 - OEM engineering support
 - Airline and aftermarket engineering and maintenance support
