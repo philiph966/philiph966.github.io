@@ -3,8 +3,7 @@ layout: splash
 title: "Champaign Engineering & Sales, LLC"
 permalink: /
 header:
-  # TODO: replace with a local copy at /assets/images/office.jpg before the domain moves
-  overlay_image: https://www.champaignengineering.com/img/office.jpg
+  overlay_image: /assets/images/office.jpg
   overlay_filter: 0.5
   actions:
     - label: "Contact Us"
