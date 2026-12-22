@@ -8,12 +8,8 @@ Live dev URL: https://philiph966.github.io/
 
 - Pages: `index.md` (Home, splash layout), `_pages/services.md`, `_pages/about.md`, `_pages/contact.md`
 - Top nav: `_data/navigation.yml`
-- `baseurl: /champaignengineering` in `_config.yml` -- use `relative_url` for internal links
-- `_includes/head/custom.html` adds `noindex` -- remove when going to production
+- `baseurl` is empty in `_config.yml`; use `relative_url` for internal links
 
-## Going to production (champaignengineering.com)
+## Production
 
-1. Copy the hero image into `assets/images/office.jpg` and point `index.md` at it.
-2. Set `url: "https://www.champaignengineering.com"` and `baseurl: ""`.
-3. Remove the `noindex` meta tag.
-4. Add a `CNAME` file and update DNS (or deploy the built site to the existing host).
+Live at https://www.champaignengineering.com. Pushing to GitHub does not update the live site; run `deploy` to build and upload it (`deploy -n` for a dry run).
