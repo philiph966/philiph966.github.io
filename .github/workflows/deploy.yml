@@ -1,0 +1,57 @@
+name: Deploy to champaignengineering.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (list changes, upload nothing)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Build site
+        env:
+          JEKYLL_ENV: production
+          JEKYLL_GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          bundle install
+          bundle exec jekyll build
+          test -s _site/index.html
+
+      - name: Upload to VeeroTech
+        env:
+          SSH_KEY: ${{ secrets.CES_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.CES_KNOWN_HOSTS }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/ces
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/ces ~/.ssh/known_hosts
+          opts=()
+          if [ "$DRY_RUN" = "true" ]; then opts+=(--dry-run); fi
+          rsync -rlcvz --delete-after "${opts[@]}" \
+            --exclude='/.well-known/' --exclude='/cgi-bin/' \
+            --exclude='.htaccess' --exclude='.user.ini' --exclude='php.ini' \
+            --exclude='/.ftpquota' --exclude='error_log' \
+            -e "ssh -i ~/.ssh/ces -p 52836 -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes" \
+            _site/ philiph966@champaignengineering.com:public_html/
